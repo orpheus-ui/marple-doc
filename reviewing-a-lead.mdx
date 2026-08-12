@@ -12,9 +12,26 @@ Clicking a row opens a panel split into two columns. The left is everything Marp
 
 A classification badge plus one sentence explaining the AI's reasoning. Hover the badge for a reminder of what target, competitor, and aggregator mean.
 
-If the lead was auto-rejected, a dashed box appears here explaining exactly why: classified as a competitor, identified as an aggregator repost, scored below the minimum, or rejected by a teammate. This is genuinely useful when you are wondering why a promising-looking company never reached your queue.
+If the lead was rejected, a dashed box appears here explaining exactly why — classified as a competitor, an aggregator repost, scored below the minimum, or rejected by a teammate — with a **Restore to queue** button underneath. The reason sits next to the way out on purpose: overruling the AI is the point, so you should be reading its verdict at the moment you overrule it.
 
 Below the reasoning, any pain signals appear as small tags.
+
+### Reclassify
+
+Next to the heading, on new and rejected leads, is a **Reclassify** button. It asks the AI to read the posting again and replaces its verdict.
+
+Two situations call for it:
+
+- **The score is a grey `?`.** Classification failed when the lead arrived, so it never got a contact or a draft either. Reclassifying usually fixes all three, since these failures are normally temporary.
+- **The AI got it wrong**, or your scoring settings have changed since.
+
+<Warning>
+  Reclassifying applies the new verdict the same way the pipeline would. If the lead comes back as a competitor, an aggregator, or below your minimum score, it moves to **Rejected** — so this can remove a lead from your queue. A confirmation tells you before it happens, and you can always restore it.
+</Warning>
+
+If the lead scores well and has no draft yet, Marple also looks for a contact and writes one, so you get a usable lead rather than a scored row. An existing draft is never overwritten — your edits are safe.
+
+It is not offered on sent leads. That assessment is the record of why a real email went out.
 
 ### Job description
 
@@ -69,7 +86,17 @@ A small badge next to the heading shows which AI model wrote the current draft.
 
 <Note>
   If you see an amber warning that draft generation failed, the AI was unavailable when this lead was processed. Just regenerate, or write the email yourself. It is not a sign of a problem with the lead.
+
+  A plainer grey message saying the lead was **not drafted** means something different: its classification failed, so the pipeline skipped the contact search and the draft entirely. Click **Reclassify** rather than **Regenerate** — that fills in all three.
 </Note>
+
+### Who it comes from
+
+Next to the Send button, **Send as** picks which of your own addresses the email leaves from, along with its signature. It defaults to whichever you marked as default.
+
+If you have not set any up, you get a line saying the shared mailbox will be used instead, with a link to add one. Sending still works either way.
+
+Replies come back to your account email even when the visible From is a dedicated sending domain. See [Your sending addresses](/settings/sending-addresses).
 
 ## Making the decision
 
@@ -86,6 +113,10 @@ The buttons at the bottom right change depending on the lead's status.
 
   <Accordion title="On a sent lead" icon="paper-plane">
     No action buttons. The email is gone. From here, status changes come from tracking, or you set Converted manually when a deal closes.
+  </Accordion>
+
+  <Accordion title="On a rejected lead" icon="circle-xmark">
+    **Restore to queue** brings it back as New. **Reclassify** asks the AI to look again, which may return it to the queue on its own if it now scores well.
   </Accordion>
 </AccordionGroup>
 

@@ -12,7 +12,7 @@ This is the screen you will spend nearly all your time on. It is a table of lead
 | --- | --- |
 | **Company** | The company name, with an arrow on the left showing whether the row is expanded. An orange URGENT badge appears here when the role has been open a long time. |
 | **Role** | The job title from the posting. Long titles are shortened, hover to see the full text. |
-| **Score** | The fit score, 1 to 10, colour coded green, amber, or red. A grey `?` means classification failed. |
+| **Score** | The fit score, 1 to 10, colour coded green, amber, or red. A grey `?` means classification failed — open the lead and click **Reclassify** to try again. |
 | **Source** | Where the posting was found: LinkedIn, a job board, or a company career page. |
 | **Contact** | Whether a decision-maker was found. Green tick means name and email, amber cross means name only, red means nothing. |
 | **Posted** | How long ago the role went live, shown as "2 days ago". |
@@ -56,25 +56,44 @@ At the far right of each row, hovering reveals a green tick and a red cross for 
 
 The bar above the table narrows what you see. Filters combine, so setting several applies all of them at once.
 
-<Steps>
-  <Step title="Search box">
-    Free text across company name, role, and contact. Type and wait a moment, results update on their own.
-  </Step>
-  <Step title="Status dropdown">
-    Defaults to **Queue (all)**. Pick a single status to see only those leads.
-  </Step>
-  <Step title="Source dropdown">
-    Filter to one source, useful when you want to check whether a particular job board is producing anything worthwhile.
-  </Step>
-  <Step title="Score slider">
-    Drag right to raise the minimum. Setting it to 8 shows only strong prospects.
-  </Step>
-  <Step title="Urgent only toggle">
-    Shows just the long-open roles. This plus a score of 8 is the highest-value slice in the app.
-  </Step>
-</Steps>
+The bar has three layers: status tabs, then a search box and a **Filters** button, then a row of chips showing what you have applied.
 
-When any filter is on, a **Clear** button appears at the end of the bar with a badge counting how many are active. Click it to reset everything.
+### Status tabs
+
+**All**, **New**, **Approved** and **Sent** sit across the top with a count on each. The rest — Opened, Replied, Converted, Rejected — are behind **More**. Picking one from there moves it into the row so you can see what you are looking at.
+
+**All** means the working queue, which excludes rejected leads. To see those, choose **Rejected** from **More**.
+
+### Search and filters
+
+Search is free text across company name, role, and contact. Type and wait a moment; results update on their own.
+
+Everything else lives in the **Filters** popover:
+
+| Filter | What it does |
+| --- | --- |
+| **Location** | Where the _role_ is — city, state, or country. |
+| **Company** | Where the _employer_ is. Not the same thing: a role open to the Philippines is often a US company hiring offshore, which is a good lead. Includes **Not determined** for leads the AI could not place. |
+| **Source** | One job board or company careers page. |
+| **Tech** | Technologies named in the posting. A lead must mention all the ones you pick. |
+| **Rejected by** | Only appears on the Rejected tab. See below. |
+| **Score ≥** | Drag to raise the minimum. 8 shows only strong prospects. |
+| **Remote only** | Remote roles. |
+| **Urgent only** | Long-open roles. This plus a score of 8 is the highest-value slice in the app. |
+
+Each option shows a count, so you can see how many leads you will get before you click.
+
+### Rejected by
+
+On the Rejected tab you get one extra filter, and it is the one that makes a mistake recoverable.
+
+Most rejected leads were rejected automatically and you never saw them. **Rejected by → A person** narrows the list to the handful somebody actually clicked reject on, which is where an accidental rejection will be. The other options separate the automatic reasons: competitor, aggregator, or low score.
+
+The filter disappears when you leave the Rejected tab, because everywhere else it would match nothing.
+
+### Chips and clearing
+
+Every filter you apply becomes a small chip below the bar with an × to remove it. A **Clear** button resets everything at once.
 
 <Tip>
   Filters live in the page address, so you can bookmark a filtered view or paste it to a colleague and they will see exactly the same slice.
@@ -84,9 +103,9 @@ When any filter is on, a **Clear** button appears at the end of the bar with a b
 
 When filters are active, a button appears in the top right reading **Approve all matching**, with a count.
 
-This is worth understanding precisely, because it does not do quite what the label suggests. It approves every lead with status **New** that matches your **score** and **source** filters only. Your status, urgent, and search filters are ignored by this action.
+It approves every lead with status **New** that matches the filters you have applied — all of them, including search, location, tech, and urgent. What you see is what gets approved.
 
-So if you filter to "score 8 or higher" and click it, every new lead scoring 8 or higher gets approved, including ones not currently visible because of a search term you typed. The count on the button tells you the true number, so read it before confirming.
+The count on the button is the real number. If a pipeline run lands between you reading that number and confirming, the action is refused rather than approving a different set than the one you agreed to.
 
 <Warning>
   A confirmation dialog always appears first, stating exactly how many leads will be affected. Read that number. Bulk approve only moves leads to Approved, it does not send anything, but approving hundreds of leads you have not read defeats the point of having a human in the loop.
@@ -99,11 +118,25 @@ Right-clicking any row gives you a shortcut menu:
 - **Approve**, on new leads
 - **Send outreach**, on approved leads that have both a contact email and a draft
 - **Reject**, on new or approved leads
+- **Restore to queue**, on rejected leads — puts it back as New
+- **Reclassify**, on new or rejected leads — asks the AI to look again
 - **Regenerate draft**, with a choice of professional, casual, or direct tone
 - **Copy contact email**, straight to your clipboard
 - **Open job posting**, opens the original listing in a new tab
 
 This is the fastest way to work through a batch you have already read.
+
+## Undoing a rejection
+
+Rejecting is no longer final.
+
+Straight after you reject something, the confirmation at the bottom of the screen offers **Undo** for ten seconds. The row disappears from your view immediately, so for those few seconds that message is the only handle you have on it — worth catching if you clicked the wrong row.
+
+After that, go to the **Rejected** tab, find the lead, and use **Restore to queue** from the right-click menu or the button inside the expanded row. It comes back as **New**.
+
+<Note>
+  A restored lead usually arrives with no contact and no draft. Leads that were rejected automatically never got that far in the process, so there was nothing to keep. Use **Find contact** and **Regenerate** to fill them in.
+</Note>
 
 ## Paging
 

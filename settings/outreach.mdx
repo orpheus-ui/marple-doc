@@ -29,6 +29,8 @@ Two fields used by SMTP and Resend sends:
 - **Sender email**, the From address recipients see
 - **From name**, the display name beside it
 
+This pair is the **shared fallback**. It is what goes out for anyone who has not added an address of their own. Individuals can send as themselves instead — see [Your sending addresses](/settings/sending-addresses), which lives under each person's avatar menu rather than here, because those addresses belong to them and not to the instance.
+
 ## Setting up Gmail or Google Workspace
 
 The most common setup, and the one with a step people reliably get wrong.
@@ -85,6 +87,28 @@ The same fields work for any provider. You need the host, the port, and whether 
     Settings, Outreach tab, the **Resend** field. Make sure the sender email uses your verified domain.
   </Step>
 </Steps>
+
+### Two extra fields, and when you need them
+
+<AccordionGroup>
+  <Accordion title="Resend sending domains" icon="globe">
+    Resend offers two kinds of API key. A **sending-only** key is the safer one — it cannot create domains or read your other keys — but it also cannot list your domains, so Marple has no way to look them up.
+
+    If you used a sending-only key, type your sending domains here, separated by commas, for example `send.yourcompany.com`. Leave it blank if your key has full access; Marple reads the live list in that case.
+
+    The **Test** button tells you which kind you have. A sending-only key passes with a note saying so, rather than failing.
+  </Accordion>
+
+  <Accordion title="Shared mailboxes" icon="users">
+    People can normally only add their own name on a Resend domain, so nobody can send as a colleague. This field lists the exceptions — mailbox names anyone may use, such as `info, sales`.
+
+    Leave it empty unless you actually want shared addresses. Each name you add can be claimed by any user on the instance.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  A dedicated sending domain such as `send.yourcompany.com` is the recommended setup, and it works even though your team's real mailboxes are on the main domain. Verifying a domain for sending only is normal — Resend shows it as _partially verified_, which is expected and fine.
+</Note>
 
 ## Setting up Instantly.ai
 

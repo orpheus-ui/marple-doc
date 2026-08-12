@@ -1,0 +1,102 @@
+---
+title: "Your sending addresses"
+description: "Sending outreach from your own email address, with your own signature."
+icon: "at"
+sidebarTitle: "Your sending addresses"
+---
+
+By default everyone's outreach leaves from one shared mailbox set up by an admin. A sending address lets you send as **yourself** instead, with your own signature, so replies come back to you.
+
+<Note>
+  This page is not in Settings. Click your avatar in the top right and choose **Sending addresses**. Every user has their own, including people without admin access.
+</Note>
+
+## Yours alone
+
+This is the important part. An address you add belongs to you:
+
+- Teammates cannot see it, and neither can super admins
+- Nobody else can send as you
+- Any password you enter is encrypted the moment you save it and is never shown again, to anyone
+
+That is the whole reason this exists as a per-person screen rather than a shared setting.
+
+## The two kinds
+
+<Card title="Your own mailbox (SMTP)" icon="envelope">
+  Sends from your real mailbox, such as your Google Workspace account. Replies land in your normal inbox. You add your own password, so Marple can prove the mailbox is genuinely yours.
+</Card>
+
+<Card title="Resend" icon="bolt">
+  Sends through Resend from a domain your company has verified there. No password needed — the company account is already authorised.
+</Card>
+
+You can have several of each and pick between them on any lead.
+
+## Adding your own mailbox
+
+<Warning>
+  On Google Workspace you need an **App Password**, not your normal password, and App Passwords only exist once 2-Step Verification is switched on. The steps are in [Outreach settings](/settings/outreach).
+</Warning>
+
+<Steps>
+  <Step title="Check the mail server is set up">
+    An admin has to fill in the mail server once, under Settings, Outreach. If they haven't, adding an address tells you so rather than blaming your password.
+  </Step>
+  <Step title="Click Add address">
+    Leave **Send through** on **My own mailbox (SMTP)**.
+  </Step>
+  <Step title="Fill in your details">
+    Your email address, the display name recipients see, then your username (usually the same address) and your App Password.
+  </Step>
+  <Step title="Save">
+    Marple logs in to your mailbox before saving anything. If the login fails, nothing is stored and you are told why — an address that cannot send would only bounce.
+  </Step>
+</Steps>
+
+## Adding a Resend address
+
+Resend authorises a whole **domain**, not individual addresses. Two things follow from that.
+
+**The domain must be one your company can send from.** Often this is a dedicated sending domain such as `send.yourcompany.com` rather than your everyday one. That is deliberate: it keeps cold outreach away from the reputation of the domain your client mail uses.
+
+**You can only claim your own name on it.** If you sign in as `liam@yourcompany.com`, you can add `liam@send.yourcompany.com` but not `ceo@send.yourcompany.com`. Without that rule anyone could send mail that looked exactly like a colleague's.
+
+Shared mailboxes like `info@` or `sales@` are the exception. An admin can open specific ones to everybody in Settings, Outreach, under **Shared mailboxes**.
+
+## Your signature
+
+Each address has its own signature, added to the bottom of every email you send from it. Plain text — write it as you would type it in your own mail client.
+
+```text
+Liam Jamieson
+AssistWorld
++44 20 7946 0912
+27 Example Street, London WC1N 3AX
+
+If you'd rather not hear from me, just reply and I'll leave you alone.
+```
+
+<Tip>
+  Include your postal address and a line offering to stop. A commercial email needs both, however few you send — and phrased like a person wrote them they read far better than a marketing-style unsubscribe footer.
+</Tip>
+
+The signature is added when the email is built, so it is never rewritten by the AI and looks identical every time.
+
+## Choosing which address sends
+
+Mark one as **default** with **Make default** and it is used automatically. On any approved lead, the **Send as** dropdown next to the Send button lets you pick a different one for that email.
+
+If you have no addresses at all, the dropdown is replaced by a line saying the shared mailbox will be used. Nothing breaks — you just aren't sending as yourself yet.
+
+## Where replies go
+
+Marple sets the reply address to your account email, so a reply reaches you even when the visible From is a sending domain that nobody reads. For cold outreach the reply is the entire point, so this matters more than it sounds.
+
+## Removing an address
+
+The bin icon removes it and deletes the stored password. Emails already sent from it keep their history. If you remove your default, Marple falls back to the shared mailbox until you set another.
+
+<Card title="Next: LinkedIn settings" icon="arrow-right" href="/settings/linkedin">
+  Optional, and the most fiddly part of setup.
+</Card>
