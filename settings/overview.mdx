@@ -8,7 +8,7 @@ Settings is where Marple is configured: what it searches for, how strictly it sc
 
 Only **super admins** see this screen. If **Settings** is missing from your top bar, you have a User account. That is deliberate, not a fault.
 
-## The six tabs
+## The seven tabs
 
 <CardGroup cols={2}>
   <Card title="Pipeline" icon="timer" href="/settings/pipeline">
@@ -34,7 +34,15 @@ Only **super admins** see this screen. If **Settings** is missing from your top 
   <Card title="Users" icon="users" href="/settings/users">
     Invite teammates and manage roles.
   </Card>
+
+  <Card title="System" icon="circle-info">
+    Which version of the dashboard and the API are running, and when they were built. Read-only.
+  </Card>
 </CardGroup>
+
+<Note>
+  One email setting is deliberately **not** here: each person's own sending address, which lives under their avatar menu. Those belong to the individual rather than the instance, so even a super admin cannot see or use someone else's. See [Your sending addresses](/settings/sending-addresses).
+</Note>
 
 ## Changes take effect immediately
 
@@ -72,6 +80,7 @@ Marple connects to outside services, and each needs a key. A few things are wort
 | Scoring and drafting | An AI provider key | Leads arrive with a `?` score and no draft. |
 | Finding contact emails | An enrichment key | Leads arrive with no contact. You add emails manually. |
 | Sending | An outreach channel | You can approve but not send. |
+| Sending as yourself | Your own sending address | Everything goes out from the shared mailbox. |
 | LinkedIn as a source | A LinkedIn session | Other sources still run, LinkedIn is skipped. |
 
 Notice that Marple degrades gracefully rather than failing. Missing a key means losing one capability, not breaking the system. That makes it reasonable to set things up in stages.

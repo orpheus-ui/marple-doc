@@ -49,6 +49,7 @@
           "settings/ai",
           "settings/pipeline",
           "settings/enrichment",
+          "settings/sending-addresses",
           "settings/outreach",
           "settings/linkedin",
           "settings/users"

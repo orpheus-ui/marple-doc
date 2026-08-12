@@ -26,6 +26,10 @@ icon: "book-open"
 
 **Enrichment** The step that finds a decision-maker's name, title, and email address.
 
+**Reclassify** Asking the AI to read a posting again and replace its verdict. Used when classification failed, or when it got the answer wrong. Applies the new result, so it can move a lead into or out of the queue.
+
+**Restore** Bringing a rejected lead back to New. Available from the right-click menu, from inside the expanded lead, and for ten seconds as an **Undo** on the message that appears when you reject.
+
 ## Status terms
 
 **New** Fresh from a run, waiting for review. Your inbox.
@@ -40,7 +44,9 @@ icon: "book-open"
 
 **Converted** Became a customer. Set manually.
 
-**Rejected** Ruled out, either by you or automatically. Never deleted, always browsable.
+**Rejected** Ruled out, either by you or automatically. Never deleted, always browsable, and reversible — see **Restore**.
+
+**Rejected by** A filter on the Rejected tab separating leads a person rejected from the ones the pipeline rejected on its own. The quickest way to find something you rejected by mistake.
 
 ## Pipeline terms
 
@@ -77,6 +83,14 @@ icon: "book-open"
 **Resend** An email API for sending from a domain you verify. Good deliverability, no sequences.
 
 **SMTP** The standard protocol for sending email. In Marple, this means sending from your own real mailbox.
+
+**Sending address** An address you personally can send outreach as, with its own signature. Yours alone — teammates and super admins can neither see it nor send as you. Managed under your avatar menu.
+
+**Sending domain** A domain verified in Resend for outbound mail, often a dedicated one such as `send.yourcompany.com`. Keeping cold outreach on its own domain protects the reputation of the one carrying your client mail.
+
+**Signature** The plain-text block added to the bottom of every email from a sending address. Added when the email is built, so the AI never rewrites it.
+
+**Reply-To** The address replies go to, which Marple sets to your account email. It matters because a dedicated sending domain is often not a mailbox anyone reads.
 
 **App Password** A special 16-character password Google issues for applications that cannot use its normal sign-in. Required for Gmail sending, and only available once 2-Step Verification is on.
 

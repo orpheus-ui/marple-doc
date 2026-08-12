@@ -33,8 +33,14 @@ Before scoring anything, Marple asks what kind of organisation posted this job. 
 You will see this as a coloured badge when you expand a lead. Green is target, red is competitor, grey is aggregator.
 
 <Note>
-  Competitors and aggregators are rejected automatically, before a human sees them. They still appear if you filter by **Rejected** status, which is useful for spot-checking that the AI is drawing the line in the right place.
+  Competitors and aggregators are rejected automatically, before a human sees them. They still appear on the **Rejected** tab, which is useful for spot-checking that the AI is drawing the line in the right place.
 </Note>
+
+### When the AI gets it wrong
+
+Nothing here is final. On a rejected lead, **Restore to queue** puts it straight back as New, and **Reclassify** asks the AI to read the posting again — worth doing after you have changed the minimum fit score or the AssistWorld context, since the answer may genuinely differ now.
+
+The Rejected tab's **Rejected by** filter separates the leads a person rejected from the far larger automatic pile, which is how you find one that was rejected by mistake.
 
 ## Fit score: how good a prospect
 
@@ -45,7 +51,7 @@ Every lead gets a number from 1 to 10. This rates how well the company matches w
 | **8 to 10** | Green | Strong fit. Small or mid-sized US business, role is clearly suited to offshore support such as admin, scheduling, data entry, or customer support. Minimal live-hours requirement. |
 | **5 to 7** | Amber | Decent fit with a caveat. Perhaps some overlap hours are required, or the role is slightly specialised. Worth reading before deciding. |
 | **1 to 4** | Red | Weak fit. Large enterprise, unusual requirements, needs in-person presence, or the posting is too vague to judge. |
-| **?** | Grey outline | The AI could not classify this one, usually because the language model was unavailable. Needs manual review. |
+| **?** | Grey outline | The AI could not classify this one, usually because the language model was briefly unavailable. It also has no contact and no draft, because the pipeline skips both when classification fails. Open it and click **Reclassify** — these failures are normally temporary, and one click restores all three. |
 
 <Warning>
   The score rates the **job posting**, not eligibility. A competitor can still score highly, because the posting itself may look like an ideal VA role. Always check the classification badge alongside the score, they answer different questions.

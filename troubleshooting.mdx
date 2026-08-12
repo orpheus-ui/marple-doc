@@ -48,9 +48,19 @@ icon: "wrench"
   </Accordion>
 
   <Accordion title="A good company was auto-rejected" icon="circle-xmark">
-    Filter status to **Rejected**, find it, and expand it. The dashed box explains why: classified as a competitor, treated as an aggregator repost, or scored below the minimum.
+    Go to the **Rejected** tab, find it, and expand it. The dashed box explains why: classified as a competitor, treated as an aggregator repost, or scored below the minimum.
 
-    If the AI got it wrong, that is worth flagging. If several genuine prospects are being rejected on score, the minimum fit score in Pipeline settings is set too high.
+    If the AI got it wrong, click **Restore to queue** to bring it back, or **Reclassify** to have the AI read it again. If several genuine prospects are being rejected on score, the minimum fit score in Pipeline settings is set too high.
+  </Accordion>
+
+  <Accordion title="I rejected a lead by mistake" icon="rotate-left">
+    If you have only just done it, the message at the bottom of the screen has an **Undo** button for ten seconds.
+
+    Otherwise go to the **Rejected** tab and set **Filters → Rejected by → A person**. That cuts the list down to the ones somebody actually clicked reject on, rather than the much larger automatic pile. Find it and click **Restore to queue**.
+  </Accordion>
+
+  <Accordion title="A restored lead has no contact or draft" icon="envelope">
+    Expected. Leads rejected automatically never reached the contact and drafting steps, so there was nothing to keep. Use **Find contact** and **Regenerate**, or **Reclassify**, which does both when the lead scores well.
   </Accordion>
 </AccordionGroup>
 
@@ -73,6 +83,24 @@ icon: "wrench"
 
   <Accordion title="Status never moves past Sent" icon="chart-simple">
     Expected on SMTP and Resend, neither reports opens or replies back to Marple. Only Instantly does. Check your actual inbox for replies.
+  </Accordion>
+
+  <Accordion title="The Resend key test fails" icon="key">
+    Read the message; it now says which problem you have.
+
+    **"sending-only key"** is not a failure — the test passes. That key cannot list your domains, so an admin needs to type them into **Resend sending domains** in Settings, Outreach. Until that is filled in, adding a Resend address will tell you the same thing.
+
+    **"API key is invalid"** means the key itself is wrong. Copy it again from Resend; it starts with `re_`.
+  </Accordion>
+
+  <Accordion title="I cannot add my own mailbox — no mail server configured" icon="server">
+    The instance-wide mail server has not been set. A super admin needs to fill in the host in Settings, Outreach — `smtp.gmail.com` for Google Workspace — before anyone can add their own address. This is a one-time setup, not something wrong with your password.
+  </Accordion>
+
+  <Accordion title="I cannot add a Resend address for a colleague or a shared inbox" icon="user-lock">
+    Deliberate. Resend authorises a whole domain, so without a rule anyone could send mail that looked exactly like a teammate's. You can only add your own name on a Resend domain.
+
+    For genuinely shared addresses like `info@`, an admin can list them under **Shared mailboxes** in Settings, Outreach, and then anyone may use them.
   </Accordion>
 </AccordionGroup>
 
@@ -121,7 +149,12 @@ Gather these before reporting a problem, they save a lot of back and forth:
 - What you were doing and what happened instead
 - Whether it affects one lead or all of them
 - The pipeline status colour and when the last run was
+- The version, from the bottom right of any screen
 - For super admins, a log download from the Pipeline screen set to Errors only
+
+<Tip>
+  The small grey text in the bottom right corner is the version you are running. Hover it for the build date. If it turns amber and says **API differs**, the dashboard and the server are from different releases — usually a deploy still in progress. Wait a minute and reload; if it persists, report it, and mention both numbers. Super admins get the full picture under Settings, System.
+</Tip>
 
 <Card title="Glossary" icon="book" href="/glossary">
   Every term used in Marple, defined plainly.
