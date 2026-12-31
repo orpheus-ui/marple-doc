@@ -1,77 +1,43 @@
 ---
 title: "The Pipeline screen"
-description: "Lead counts, run history, and reading whether the engine is healthy."
+description: "Where your leads are, and how each run went."
 icon: "chart-simple"
 ---
 
-Where the Leads queue shows individual companies, the Pipeline screen shows the shape of the whole operation. Use it to check the engine is actually working and to see where leads are piling up.
+<Frame caption="Leads by step at the top, run history below.">
+  <img src="/images/screens/pipeline.webp" alt="The Pipeline screen with leads by step and the run history" />
+</Frame>
 
-## Lead flow
+## Leads by step
 
-A table counting leads in each status, with how long ago each last changed. Click any row to jump to the Leads queue filtered to that status.
+The strip at the top counts the leads in each step. Click one to open it. If **To send** keeps growing, check whether those leads are missing a contact.
 
-Read it as a funnel. Healthy numbers shrink as you move down: many new, fewer approved, fewer sent, a handful replied. Two patterns are worth watching for.
+## Start or stop a run
 
-<AccordionGroup>
-  <Accordion title="New is climbing and Approved is flat" icon="arrow-trend-up">
-    Leads are arriving faster than anyone is reviewing them. Either block out review time or raise the minimum fit score so fewer, better leads come through.
-  </Accordion>
+Click the run status at the top right, then **Run now**. One run can go at a time. A small run takes a few minutes, a large one longer. New leads appear by themselves.
 
-  <Accordion title="Approved is large and Sent is small" icon="pause">
-    People are approving but not sending. Usually this means approved leads are missing contact emails, since the Send button stays disabled without one. Filter to Approved and check the Contact column.
-  </Accordion>
-</AccordionGroup>
+<Frame caption="The run status.">
+  <img src="/images/screens/run-status.webp" alt="The run status panel with Run now" width="400" />
+</Frame>
+
+**Stop** lets Marple finish the leads it has already paid to score, and saves them. That can take a few minutes. The rest wait for the next run.
+
+A run never sends an email. Each new job costs an AI call, and good leads can also cost a contact search.
 
 ## Run history
 
-Every pipeline run, most recent first. Each row covers one run.
-
 | Column | Meaning |
 | --- | --- |
-| **Started** | When the run began. |
-| **Status** | Green completed, amber running, red failed. |
-| **Trigger** | A hand icon means a person clicked Run now. A robot icon means the schedule. |
-| **Found** | Total postings retrieved from all sources. |
-| **Sources** | How many sources returned results, as a ratio. Hover for a per-source breakdown. |
-| **New** | Postings that became genuinely new leads. |
-| **Dupes** | Postings already in the system, dropped. |
-| **Rejected** | Auto-rejected as competitors, aggregators, or low scorers. |
-| **Errors** | Problems during the run. Hover to read them. |
+| **Started** | When it began. |
+| **Result** | Finished, Running, Failed or Stopped. |
+| **Started by** | A person or the schedule. |
+| **Found** | Every posting the job boards returned. |
+| **Job boards** | How many returned something. Point at it for each one. |
+| **New leads** | Added in this run. |
+| **Seen before** | Left out because Marple already had them. |
+| **Rejected** | Competitors, reposts and low scores. |
+| **Problems** | What went wrong. Point at it to read it. |
 
-### Reading these numbers sensibly
+High numbers under **Seen before** and **Rejected** are normal. Look closer when **New leads** stays at zero over several runs.
 
-A high **Dupes** number is normal and good. It means the same roles are still listed and Marple is correctly refusing to show them to you twice. It does not mean anything is broken.
-
-A high **Rejected** number is also usually fine. Most VA job postings genuinely come from staffing agencies rather than end employers, and filtering those out is the point.
-
-The number to actually watch is **New**. If it is zero across several consecutive runs, something is wrong. Check the Sources column for a source returning errors, and see [Troubleshooting](/troubleshooting).
-
-<Tip>
-  The Sources ratio turns amber with a warning triangle when a source found nothing or errored. Hover it for the per-source list: red means the source failed, amber means it worked but returned nothing. One quiet source is unremarkable, several at once suggests a configuration problem.
-</Tip>
-
-## Triggering a run yourself
-
-Click the status dot in the top bar, then **Run now**. The dot turns amber and pulses while the run works. Runs typically take one to two minutes and new leads appear on their own when it finishes.
-
-The same panel shows the last run's results and when the next scheduled run is due.
-
-<Note>
-  Running manually does not disturb the schedule. It is useful before a review session so you are working from fresh data, or after changing search terms in Settings when you want to see the effect immediately.
-</Note>
-
-## Backend logs
-
-Super admins see an extra panel at the bottom with live technical logs. Filter by Info, Warnings, or Errors only, download them as a text file, or clear the buffer.
-
-This is diagnostic detail, and most people never need it. Its practical use is capturing evidence when something misbehaves: set the filter to Errors only, download, and attach the file to your bug report.
-
-There is also a small document icon at the end of each run history row that opens the logs for that specific run.
-
-<Warning>
-  Logs are held in memory and disappear when the backend restarts. If a run misbehaved and you want the detail, download it soon rather than coming back tomorrow. Run history, error counts, and per-source numbers are stored properly and are not affected.
-</Warning>
-
-<Card title="Next: Settings" icon="arrow-right" href="/settings/overview">
-  For super admins, everything that can be configured.
-</Card>
+Admins also see the server's logs on this page. They are cleared when the server restarts, so download them soon after a problem.

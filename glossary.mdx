@@ -1,119 +1,51 @@
 ---
 title: "Glossary"
-description: "Every term used in Marple, defined plainly."
+description: "The words used in Marple, in plain English."
 icon: "book-open"
 ---
 
-## Lead terms
+**Admin**: a person who can also change Settings and invite people.
 
-**Lead** One company that posted a job Marple found. Everything in the queue is a lead.
+**Aggregator**: a job board that repeats someone else's job.
 
-**Classification** What kind of organisation posted the job. One of target, competitor, or aggregator.
+**App Password**: a special Google password for apps. Only needed for a Google mailbox added without **Connect Gmail**.
 
-**Target** A real US business hiring an assistant for itself. The only kind worth contacting.
+**Approve**: mark a lead as worth an email. It moves to To send. Nothing is sent.
 
-**Competitor** Another VA agency, staffing firm, BPO, or recruiter. Auto-rejected.
+**Competitor**: a staffing firm, recruiter or assistant agency. Rejected automatically.
 
-**Aggregator** A job board reposting someone else's listing rather than the employer itself. Auto-rejected.
+**Contact**: the person to write to, such as an owner or manager.
 
-**Fit score** A 1 to 10 rating of how well the company matches what AssistWorld offers. Green at 8 and above, amber 5 to 7, red below 5. It rates the posting, not eligibility, so a competitor can still score highly.
+**Daily limit**: how many emails one address may send in 24 hours.
 
-**Pain signals** Short tags marking evidence the company is feeling the problem AssistWorld solves. Useful as talking points in your email.
+**Do not contact**: the shared list of people and companies nobody may email.
 
-**URGENT** An orange badge meaning the role has been open longer than the urgency threshold, 21 days by default. The company has tried and failed to fill it, which makes them receptive.
+**Executive search**: AssistWorld's second service, for permanent, on-site executive assistants.
 
-**Decision-maker** The person to email. Marple prefers founders, CEOs, owners, and operations leads, as these are the people who buy administrative support.
+**Instantly**: an outside service that can send campaigns and follow-ups.
 
-**Enrichment** The step that finds a decision-maker's name, title, and email address.
+**Lead**: one job at one company that Marple found.
 
-**Reclassify** Asking the AI to read a posting again and replace its verdict. Used when classification failed, or when it got the answer wrong. Applies the new result, so it can move a lead into or out of the queue.
+**Member**: a person who reviews leads and sends emails.
 
-**Restore** Bringing a rejected lead back to New. Available from the right-click menu, from inside the expanded lead, and for ten seconds as an **Undo** on the message that appears when you reject.
+**Never show**: leave a company's jobs out of future runs.
 
-## Status terms
+**Reject**: turn down one job. The company can come back with another.
 
-**New** Fresh from a run, waiting for review. Your inbox.
+**Restore**: bring a rejected lead back to Review.
 
-**Approved** You said yes. Sendable, but nothing has gone out.
+**Run**: one search of the job boards, with scoring and writing. It never sends an email.
 
-**Sent** The email has left.
+**Score**: how well a job suits remote help, out of 10.
 
-**Opened** The recipient opened it. Only tracked on channels that report opens.
+**Sender**: an address you send from, with its own signature. Only you can use it.
 
-**Replied** They wrote back. The reply goes to your real inbox, not into Marple.
+**Source**: the job board or career page a lead came from.
 
-**Converted** Became a customer. Set manually.
+**Target**: a real company hiring for itself.
 
-**Rejected** Ruled out, either by you or automatically. Never deleted, always browsable, and reversible — see **Restore**.
+**To send**: approved leads that have not been emailed yet.
 
-**Rejected by** A filter on the Rejected tab separating leads a person rejected from the ones the pipeline rejected on its own. The quickest way to find something you rejected by mistake.
+**Urgent**: a job that has been open for a long time.
 
-## Pipeline terms
-
-**Pipeline** The whole automated process: discover, dedupe, classify, enrich, draft, review, send, track.
-
-**Run** One execution of the pipeline. Runs happen on a schedule or when someone clicks **Run now**.
-
-**Scrape interval** Hours between automatic runs. Six by default.
-
-**Source** Where a posting came from: LinkedIn, a job board, or a company career page.
-
-**Dedupe** Dropping postings already in the system so the same company does not appear twice.
-
-**Duplicates** The count of postings dropped for that reason in a run. A high number is normal and healthy.
-
-**Minimum fit score** The cutoff below which target leads are auto-rejected before reaching your queue.
-
-**Max posting age** Postings older than this are skipped at collection time. Zero means no limit.
-
-**Board auto-discovery** When on, newly encountered companies are checked for a supported careers board and added to the watchlist automatically.
-
-## Tools and services
-
-**ATS** Applicant Tracking System, the software companies use to post jobs and manage applicants. Greenhouse, Lever, Ashby, Workable, Recruitee, and SmartRecruiters are supported. Each exposes only one company at a time, which is why Marple keeps a watchlist rather than searching across them.
-
-**Hunter.io** A service that finds email addresses associated with a company domain. The default enrichment provider.
-
-**Apollo.io** An alternative enrichment service returning richer data, often name, title, and email together.
-
-**Adzuna** A live job-search index. Useful because it returns genuinely new postings each run, where several free aggregators return the same recent set.
-
-**Instantly.ai** A cold outreach platform handling follow-up sequences, throttling, inbox rotation, and open and reply tracking.
-
-**Resend** An email API for sending from a domain you verify. Good deliverability, no sequences.
-
-**SMTP** The standard protocol for sending email. In Marple, this means sending from your own real mailbox.
-
-**Sending address** An address you personally can send outreach as, with its own signature. Yours alone — teammates and super admins can neither see it nor send as you. Managed under your avatar menu.
-
-**Sending domain** A domain verified in Resend for outbound mail, often a dedicated one such as `send.yourcompany.com`. Keeping cold outreach on its own domain protects the reputation of the one carrying your client mail.
-
-**Signature** The plain-text block added to the bottom of every email from a sending address. Added when the email is built, so the AI never rewrites it.
-
-**Reply-To** The address replies go to, which Marple sets to your account email. It matters because a dedicated sending domain is often not a mailbox anyone reads.
-
-**App Password** A special 16-character password Google issues for applications that cannot use its normal sign-in. Required for Gmail sending, and only available once 2-Step Verification is on.
-
-## AI terms
-
-**LLM** Large Language Model, the AI doing the classifying, drafting, and Composer work.
-
-**Provider** Who supplies the model. Gemini, DeepSeek, Anthropic, or OpenRouter.
-
-**Fallback** What gets tried when the first choice fails. Applies to AI providers, enrichment services, and outreach channels alike.
-
-**AssistWorld context** The background about AssistWorld given to the AI every time it drafts an email. The single biggest lever on draft quality.
-
-**Tone** The style of a regenerated draft: professional, casual, or direct.
-
-**Composer** The chat bar at the bottom of the screen. Converts plain English into filters, questions, and actions.
-
-## Account terms
-
-**User** Standard account. Full access to the queue, no access to Settings.
-
-**Super admin** Administrator account. Everything a User can do, plus Settings.
-
-**Session** Either your signed-in state in Marple, or a set of LinkedIn cookies used for that job source. Context makes clear which is meant.
-
-**Vault** The encrypted store holding API keys and cookies. Nothing put there is ever displayed again.
+**Watchlist**: companies whose career pages Marple reads on every run.

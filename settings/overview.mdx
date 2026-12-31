@@ -1,90 +1,55 @@
 ---
 title: "Settings overview"
-description: "What lives in Settings, who can reach it, and how keys are stored."
+description: "What each part of Settings is for, and what to set up first."
 icon: "sliders"
 ---
 
-Settings is where Marple is configured: what it searches for, how strictly it scores, which outside services it uses, and who has access.
-
-Only **super admins** see this screen. If **Settings** is missing from your top bar, you have a User account. That is deliberate, not a fault.
-
-## The seven tabs
+Only admins see Settings. Changes apply right away, for everyone.
 
 <CardGroup cols={2}>
   <Card title="Pipeline" icon="timer" href="/settings/pipeline">
-    Run frequency, score thresholds, search keywords, and which company career pages get checked.
+    How often Marple looks, where, and what it keeps.
   </Card>
-
   <Card title="AI" icon="brain" href="/settings/ai">
-    Which language model does the thinking, and the AssistWorld background it writes from.
+    The model, and what it knows about AssistWorld.
   </Card>
-
-  <Card title="Enrichment" icon="address-book" href="/settings/enrichment">
-    The services that find decision-maker names and email addresses.
+  <Card title="Contacts" icon="address-book" href="/settings/enrichment">
+    The services that find people and addresses.
   </Card>
-
   <Card title="Outreach" icon="paper-plane" href="/settings/outreach">
-    How approved emails actually get delivered.
+    How emails leave, and how many a day.
   </Card>
-
   <Card title="LinkedIn" icon="linkedin" href="/settings/linkedin">
-    Session management for the LinkedIn job source.
+    The logins used to search LinkedIn jobs.
   </Card>
-
-  <Card title="Users" icon="users" href="/settings/users">
-    Invite teammates and manage roles.
-  </Card>
-
-  <Card title="System" icon="circle-info">
-    Which version of the dashboard and the API are running, and when they were built. Read-only.
+  <Card title="Team" icon="users" href="/settings/users">
+    Invite people, change roles, remove access.
   </Card>
 </CardGroup>
 
-<Note>
-  One email setting is deliberately **not** here: each person's own sending address, which lives under their avatar menu. Those belong to the individual rather than the instance, so even a super admin cannot see or use someone else's. See [Your sending addresses](/settings/sending-addresses).
-</Note>
+**System** shows the versions of the app and the server. They update separately, so they can differ for a few minutes after a release.
 
-## Changes take effect immediately
+Sending addresses are not here. They belong to each person: see [Your sending addresses](/settings/sending-addresses).
 
-Everything on this screen is live. There is no save-and-restart, no deployment, no waiting. Change the minimum fit score and the next run uses it. Add a keyword and the next run searches for it.
+## Set up in this order
 
-This makes experimentation cheap. It also means a careless change takes effect straight away, so when you adjust something meaningful such as scoring or search terms, trigger a manual run afterwards and look at what comes back.
+<Steps>
+  <Step title="AI">
+    Without a key, leads can't be scored or given an email.
+  </Step>
+  <Step title="Contacts">
+    Without a key, you look people up yourself.
+  </Step>
+  <Step title="Outreach">
+    Set up Google, so each person can connect their Gmail.
+  </Step>
+  <Step title="Pipeline">
+    Check the job boards and search terms, then start a run.
+  </Step>
+</Steps>
 
-## How API keys are handled
+## Keys
 
-Marple connects to outside services, and each needs a key. A few things are worth knowing before you paste any of them in.
+Keys and passwords are encrypted when you save them, and never shown again, even to admins. Keep your own copy in a password manager. Press **Test** after saving where it is offered.
 
-<AccordionGroup>
-  <Accordion title="Keys are encrypted and never shown again" icon="lock">
-    Once saved, a key is encrypted into secure storage. No screen in Marple will display it back to you, and no part of the system returns it. You will see whether a key is configured, never what it is.
-  </Accordion>
-
-  <Accordion title="Keep your own copy" icon="copy">
-    Because Marple will not show a key again, store it in your team password manager when you first create it. If you lose it, you generate a fresh one at the provider.
-  </Accordion>
-
-  <Accordion title="Test after saving" icon="flask">
-    Most keys have a **Test** button. Use it every time. A typo produces a key that looks fine and silently fails during runs, which is a slow and confusing way to discover the problem.
-  </Accordion>
-
-  <Accordion title="The Composer cannot reach them" icon="shield">
-    Asking the Composer about keys or credentials returns an out-of-scope response. There is no phrasing that works around this.
-  </Accordion>
-</AccordionGroup>
-
-## What Marple needs to work
-
-| Capability | Requires | Without it |
-| --- | --- | --- |
-| Finding job postings | Nothing | Works out of the box on public job sources. |
-| Scoring and drafting | An AI provider key | Leads arrive with a `?` score and no draft. |
-| Finding contact emails | An enrichment key | Leads arrive with no contact. You add emails manually. |
-| Sending | An outreach channel | You can approve but not send. |
-| Sending as yourself | Your own sending address | Everything goes out from the shared mailbox. |
-| LinkedIn as a source | A LinkedIn session | Other sources still run, LinkedIn is skipped. |
-
-Notice that Marple degrades gracefully rather than failing. Missing a key means losing one capability, not breaking the system. That makes it reasonable to set things up in stages.
-
-<Card title="Recommended setup order" icon="list-ol" href="/settings/ai">
-  Start with AI, since scoring and drafts are what make the queue useful. Then enrichment, then outreach.
-</Card>
+Create keys with a company account, so they keep working when someone leaves.

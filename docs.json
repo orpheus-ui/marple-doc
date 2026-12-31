@@ -12,15 +12,6 @@
     "dark": "/favicon.svg"
   },
   "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
     "groups": [
       {
         "group": "Start here",
@@ -37,19 +28,21 @@
         "pages": [
           "leads-queue",
           "reviewing-a-lead",
-          "composer",
-          "pipeline"
+          "following-up",
+          "do-not-contact",
+          "search",
+          "pipeline",
+          "settings/sending-addresses"
         ]
       },
       {
-        "group": "Settings",
+        "group": "Settings, for admins",
         "icon": "gear",
         "pages": [
           "settings/overview",
-          "settings/ai",
           "settings/pipeline",
+          "settings/ai",
           "settings/enrichment",
-          "settings/sending-addresses",
           "settings/outreach",
           "settings/linkedin",
           "settings/users"
@@ -82,8 +75,8 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Open Marple",
+      "href": "https://marple.assistworld.com"
     }
   },
   "contextual": {
@@ -106,14 +99,20 @@
     }
   },
   "description": "How to use Marple, AssistWorld's lead generation engine.",
-  "banner": {
-    "content": "v0.1 beta - expect bugs. Please report any you find.",
-    "dismissible": true
-  },
   "interaction": {
     "drilldown": true
   },
   "metadata": {
     "timestamp": true
-  }
+  },
+  "redirects": [
+    {
+      "source": "/composer",
+      "destination": "/search"
+    },
+    {
+      "source": "/quickstart",
+      "destination": "/first-look"
+    }
+  ]
 }

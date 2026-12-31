@@ -1,152 +1,55 @@
 ---
 title: "Outreach settings"
-description: "Choosing a send channel and setting up Gmail, Resend, or Instantly."
+description: "How emails leave, how many a day, and the Google setup."
 icon: "paper-plane"
 ---
 
-This tab decides how approved emails physically leave the building. Three options, each suiting a different way of working.
+## Delivery
 
-## Choosing a channel
+<Frame caption="Example values. Yours will differ.">
+  <img src="/images/screens/settings-outreach.webp" alt="The Delivery and Google sections of Outreach settings" />
+</Frame>
 
-<Card title="Your own SMTP" icon="envelope-badge">
-  Sends from your real mailbox. Replies land in your normal inbox. Best for low volume and genuine one-to-one outreach.
-</Card>
+**Send through** has two choices:
 
-<Card title="Resend" icon="zap">
-  An email API sending from a domain you verify. Good deliverability, no sequences.
-</Card>
-
-<Card title="Instantly.ai" icon="stars">
-  A cold outreach platform handling follow-up sequences, send throttling, inbox rotation, and open and reply tracking. Best for volume.
-</Card>
-
-There is also a **Fallback channel** dropdown. If the primary send fails, Marple automatically tries the fallback. Setting one is worth the two seconds it takes.
-
-## Sender identity
-
-Two fields used by SMTP and Resend sends:
-
-- **Sender email**, the From address recipients see
-- **From name**, the display name beside it
-
-This pair is the **shared fallback**. It is what goes out for anyone who has not added an address of their own. Individuals can send as themselves instead — see [Your sending addresses](/settings/sending-addresses), which lives under each person's avatar menu rather than here, because those addresses belong to them and not to the instance.
-
-## Setting up Gmail or Google Workspace
-
-The most common setup, and the one with a step people reliably get wrong.
-
-<Warning>
-  You cannot use your normal Google password. Google blocks that. You need an App Password, which requires 2-Step Verification to be switched on first.
-</Warning>
-
-<Steps>
-  <Step title="Turn on 2-Step Verification">
-    Go to [myaccount.google.com/security](https://myaccount.google.com/security), find **2-Step Verification**, and complete the setup. App Passwords do not exist as an option until this is done.
-  </Step>
-  <Step title="Open App passwords">
-    Back on the Security page, search for or navigate to **App passwords**. It sits under the 2-Step Verification section.
-  </Step>
-  <Step title="Create one">
-    Name it something recognisable such as `Marple`. Google shows a 16-character password, usually displayed in four groups of four.
-  </Step>
-  <Step title="Copy it immediately">
-    It is shown once. Copy it now and store it in your password manager. Spaces in the display are for readability, they are not part of the password.
-  </Step>
-  <Step title="Fill in the SMTP fields in Marple">
-    Host `smtp.gmail.com`, port `587`, security **STARTTLS (port 587)**, username your full email address including the domain, password the App Password you just created.
-  </Step>
-  <Step title="Click Test">
-    Under **Connection**. This connects and logs in without sending anything. A success message means you are ready.
-  </Step>
-</Steps>
-
-<Note>
-  Gmail rewrites the From address to whichever mailbox authenticated, or one of its verified aliases. If you set a sender address Gmail does not recognise, recipients see the authenticated address instead. This is Google's behaviour, not a Marple limitation.
-</Note>
-
-### Other SMTP providers
-
-The same fields work for any provider. You need the host, the port, and whether it uses STARTTLS (usually port 587) or SSL (usually port 465). Your provider's documentation will list these.
-
-## Setting up Resend
-
-<Steps>
-  <Step title="Create an account">
-    Go to [resend.com](https://resend.com) and sign up.
-  </Step>
-  <Step title="Add and verify your domain">
-    Under **Domains**, add the domain you will send from. Resend gives you DNS records to add at your domain registrar. This step matters most: without verification, deliverability is poor and messages land in spam.
-  </Step>
-  <Step title="Wait for verification">
-    DNS changes usually propagate within minutes but can take longer. Resend shows the status.
-  </Step>
-  <Step title="Create an API key">
-    Under **API Keys**, click **Create API Key**. Copy it, it starts with `re_`.
-  </Step>
-  <Step title="Paste into Marple and test">
-    Settings, Outreach tab, the **Resend** field. Make sure the sender email uses your verified domain.
-  </Step>
-</Steps>
-
-### Two extra fields, and when you need them
-
-<AccordionGroup>
-  <Accordion title="Resend sending domains" icon="globe">
-    Resend offers two kinds of API key. A **sending-only** key is the safer one — it cannot create domains or read your other keys — but it also cannot list your domains, so Marple has no way to look them up.
-
-    If you used a sending-only key, type your sending domains here, separated by commas, for example `send.yourcompany.com`. Leave it blank if your key has full access; Marple reads the live list in that case.
-
-    The **Test** button tells you which kind you have. A sending-only key passes with a note saying so, rather than failing.
-  </Accordion>
-
-  <Accordion title="Shared mailboxes" icon="users">
-    People can normally only add their own name on a Resend domain, so nobody can send as a colleague. This field lists the exceptions — mailbox names anyone may use, such as `info, sales`.
-
-    Leave it empty unless you actually want shared addresses. Each name you add can be claimed by any user on the instance.
-  </Accordion>
-</AccordionGroup>
-
-<Note>
-  A dedicated sending domain such as `send.yourcompany.com` is the recommended setup, and it works even though your team's real mailboxes are on the main domain. Verifying a domain for sending only is normal — Resend shows it as _partially verified_, which is expected and fine.
-</Note>
-
-## Setting up Instantly.ai
-
-Instantly is a full cold outreach platform. Rather than sending directly, Marple pushes approved leads into a campaign you have already built there.
-
-<Steps>
-  <Step title="Create an account">
-    Go to [instantly.ai](https://instantly.ai) and sign up. This is a paid product.
-  </Step>
-  <Step title="Connect your sending mailboxes">
-    Instantly sends through mailboxes you connect. Follow their setup and let the warmup process run for a couple of weeks before sending volume. Skipping warmup is the fastest route to a burnt domain.
-  </Step>
-  <Step title="Create a campaign">
-    Build the campaign Marple's leads will feed into, including any follow-up sequence.
-  </Step>
-  <Step title="Get your API key">
-    In Instantly, go to Settings and find the **Integrations** or **API** section. Generate a key and copy it.
-  </Step>
-  <Step title="Get the campaign ID">
-    Open the campaign. The ID appears in the browser address bar, a long string of letters, numbers, and dashes. Copy it.
-  </Step>
-  <Step title="Paste both into Marple">
-    Settings, Outreach tab. The API key goes in the **Instantly** field, the ID in **Campaign ID**. Test the key.
-  </Step>
-</Steps>
-
-<Note>
-  When using Instantly, opens and replies flow back into Marple automatically and update lead statuses. With SMTP and Resend, Marple knows the email was sent but cannot see what happened next, so those statuses stay at Sent.
-</Note>
-
-## Which one to pick
-
-| Situation | Recommendation |
+| Choice | How it works |
 | --- | --- |
-| Just starting, low volume | Your own SMTP. Simplest, replies come straight to you. |
-| Moderate volume, own domain | Resend. Better deliverability than a personal mailbox. |
-| High volume with follow-ups | Instantly. Sequences and tracking justify the cost. |
+| **Each person's own address** | People send from their own Gmail or mailbox. Best for careful, personal outreach. |
+| **Instantly.ai campaign** | Approved leads join a campaign, which sends from its own addresses. |
 
-<Card title="Next: LinkedIn settings" icon="arrow-right" href="/settings/linkedin">
-  Optional, and the most fiddly part of setup.
-</Card>
+**Daily limit** is how many emails each address may send in any 24 hours. Start low with a new domain and raise it over a few weeks. `0` turns the limit off, which is not a good idea for cold email.
+
+**Reply-to domain** is only for a sending domain without an inbox. Leave it empty otherwise.
+
+## Google
+
+This lets people connect their Gmail. You do it once, as an admin of your Google Workspace.
+
+<Steps>
+  <Step title="Create a client in Google Cloud">
+    Use a project that belongs to your organization, with the Gmail API switched on. Set the consent screen to internal users. Under **Credentials**, create an OAuth client for a web application.
+  </Step>
+  <Step title="Add the redirect address">
+    Copy it exactly from **Settings → Outreach → Google** in Marple.
+  </Step>
+  <Step title="Paste the client ID and secret into Marple">
+    Then connect your own Gmail in **Senders** to check that it works.
+  </Step>
+</Steps>
+
+## Mail server
+
+Only needed for addresses added with a mailbox password. For Google: server `smtp.gmail.com`, port `587`, security **STARTTLS**.
+
+An address keeps the server it was added with. If you change it here, people add their address again.
+
+## Instantly
+
+Enter the API key and the **Campaign ID** from the campaign's web address. Instantly then decides when emails leave, sends follow-ups, and reports opens and replies back to Marple.
+
+## Staying out of spam
+
+- Set up SPF, DKIM and DMARC for your domain.
+- Start with a few emails a day.
+- Send a test to both Gmail and Outlook.
+- Stop writing to people who ask you to. See [Do not contact](/do-not-contact).

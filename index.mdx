@@ -1,95 +1,71 @@
 ---
 title: "What Marple is"
-description: "A plain-language introduction to Marple, AssistWorld's lead engine."
+description: "A plain introduction to Marple, AssistWorld's lead engine."
 icon: "circle-info"
 ---
 
-<Frame>
-  ![Marple Preview](/images/marple-preview.png "Marple Preview")
+<Frame caption="The Review list, with one lead open beside it. All companies and people in these screenshots are invented.">
+  <img src="/images/screens/review.webp" alt="The Review list in Marple, with a lead open beside it" />
 </Frame>
 
-Marple finds US (\+ Other Countries) companies that are actively hiring a Virtual Assistant or Executive Assistant, works out whether they are worth approaching, finds the right person to email, writes a first draft of that email, and puts the whole thing in a queue for you to review.
+Marple finds companies that are hiring for work an assistant could do remotely. It scores each job, looks for the right person to write to, and drafts a first email. You decide who is worth contacting, improve the email, and send it.
 
-It never sends anything on its own. A person always clicks the button.
+<Warning>
+  **Marple never emails anyone on its own.** An email leaves only when a person presses **Send** on one lead. Approving a lead, even many at once, sends nothing.
+</Warning>
 
-## Why hiring signals matter
+## Why job postings
 
-The idea behind Marple is simple. A company that has posted a job for a Virtual Assistant has already told the world two things: they need admin help, and they are willing to pay for it. They have a confirmed need, right now, with budget attached.
+A company that posts a job has told everyone two things: it needs help, and it has money for it. That is a warmer start than a cold list, and AssistWorld can often fill the need faster.
 
-That is a much warmer starting point than a cold list. AssistWorld can fill that same need faster and at lower cost with vetted talent from Indonesia and the Philippines. Marple's job is to find those companies the day they raise their hand, and hand you a ready-to-send email.
-
-## What a working day looks like
-
-You open Marple, look at the queue of new leads, and go down the list. For each one you either approve it, reject it, or edit the draft email first and then approve. Approved leads become sendable. You send them, and replies come back to your inbox.
-
-That is the whole job. Everything else in this guide is detail around those few actions.
-
-## The eight stages
-
-Marple runs on a schedule in the background. Each run moves job postings through eight stages:
+## The path of a lead
 
 <Steps>
-  <Step title="Discover">
-    Marple checks job boards, company career pages, and LinkedIn for new VA and EA postings.
+  <Step title="Marple finds it">
+    A run reads job boards and company career pages, and leaves out jobs it has seen before.
   </Step>
-  <Step title="Dedupe">
-    Postings already in the system are dropped, so the same company does not appear twice.
+  <Step title="Marple prepares it">
+    It scores the job out of 10, looks for the person who decides, and writes an email and a short LinkedIn message.
   </Step>
-  <Step title="Classify">
-    AI reads each posting and decides whether the company is a genuine prospect, a competitor, or a job board repost. It also gives a fit score from 1 to 10.
+  <Step title="You review it">
+    The lead waits in **Review**. You approve or reject it.
   </Step>
-  <Step title="Enrich">
-    For promising leads, Marple looks up the decision-maker's name, job title, and email address.
+  <Step title="You send it">
+    An approved lead waits in **To send**. You check the email and press **Send**. It goes out from your own address.
   </Step>
-  <Step title="Draft">
-    AI writes a personalized outreach email referencing the specific role and company.
-  </Step>
-  <Step title="Review">
-    The lead lands in your queue. This is where you come in.
-  </Step>
-  <Step title="Send">
-    Once you approve and click Send, the email goes out.
-  </Step>
-  <Step title="Track">
-    Opens, replies, and bounces come back and update the lead's status.
+  <Step title="You follow up">
+    Replies come to your own inbox. Follow-ups are written there too.
   </Step>
 </Steps>
 
-Stages one through five happen without you. Stage six is your job. Stages seven and eight happen after you say yes.
+## The screens
 
-## The three screens
-
-Marple has three screens, and you can reach all of them from the bar across the top.
-
-<CardGroup cols={3}>
-  <Card title="Leads" icon="inbox" href="/leads-queue" cta="More about Leads">
-    The main queue. Where you will spend nearly all your time.
+<CardGroup cols={2}>
+  <Card title="Leads" icon="inbox" href="/leads-queue">
+    Review, To send, Sent, Replies and Rejected. You will spend most of your time here.
   </Card>
-
-  <Card title="Pipeline" icon="chart-simple" href="/pipeline" cta="More about Pipeline">
-    Counts by status, and a history of every background run.
+  <Card title="Pipeline" icon="chart-simple" href="/pipeline">
+    How many leads are in each step, and how each run went.
   </Card>
-
-  <Card title="Settings" icon="gear" href="/settings/overview" cta="More about Settings">
-    Configuration and connected services. Super admins only.
+  <Card title="Senders" icon="at" href="/settings/sending-addresses">
+    Your own sending addresses and signatures.
+  </Card>
+  <Card title="Do not contact" icon="ban" href="/do-not-contact">
+    People and companies nobody may email.
   </Card>
 </CardGroup>
 
-There is also the **Composer**, a chat bar pinned to the bottom of the Leads and Pipeline screens. You can type plain English at it to filter the table or ask questions.
+Press `⌘K` on a Mac or `Ctrl+K` on Windows to [search](/search) from any screen.
 
-## Two kinds of account
+## Two roles
 
 | Role | Can do |
 | --- | --- |
-| **User** | Everything in the Leads queue: review, edit drafts, approve, reject, send. Trigger a run manually. Use the Composer. View the Pipeline screen. |
-| **Super admin** | All of the above, plus the Settings screen: connecting services, changing search terms and scoring, and managing who has access. |
+| **Member** | Review, edit, approve, reject and send. Start a run. Add to Do not contact. |
+| **Admin** | The same, plus **Settings**: keys, search terms, scoring and the team. |
 
-If you do not see a **Settings** link in the top bar, you have a User account. That is normal and it is not a problem, it just means someone else handles configuration.
+If you don't see **Settings**, you are a member. Nothing is wrong.
 
-## The one rule worth remembering
-
-**Marple will never email anyone without a person approving it first.** There is **no automatic send**, **no "approve everything" scheduled job**, and **no way for the AI to send on its own initiative**. Even the bulk approve button, which moves many leads at once, only marks them as approved. Sending is still a separate, deliberate action.
-
-<Card title="Start here" icon="play" href="/first-look">
-  New to Marple? The next page walks you through signing in and your first ten minutes.
+<Card title="Your first ten minutes" icon="play" href="/first-look">
+  Sign in, set up your address, and work through one lead.
 </Card>

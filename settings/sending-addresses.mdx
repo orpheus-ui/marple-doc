@@ -1,102 +1,81 @@
 ---
 title: "Your sending addresses"
-description: "Sending outreach from your own email address, with your own signature."
-icon: "at"
 sidebarTitle: "Your sending addresses"
+description: "Send as yourself, with your own signature."
+icon: "at"
 ---
 
-By default everyone's outreach leaves from one shared mailbox set up by an admin. A sending address lets you send as **yourself** instead, with your own signature, so replies come back to you.
+Every email goes out as the person who sends it. There is no shared mailbox, so you need at least one address before you can send.
 
-<Note>
-  This page is not in Settings. Click your avatar in the top right and choose **Sending addresses**. Every user has their own, including people without admin access.
-</Note>
+Open **Senders** in the menu, or click your initials and choose **Sending addresses**. Only you can see your addresses and send with them. Admins can't either.
 
-## Yours alone
+## Connect your Gmail
 
-This is the important part. An address you add belongs to you:
-
-- Teammates cannot see it, and neither can super admins
-- Nobody else can send as you
-- Any password you enter is encrypted the moment you save it and is never shown again, to anyone
-
-That is the whole reason this exists as a per-person screen rather than a shared setting.
-
-## The two kinds
-
-<Card title="Your own mailbox (SMTP)" icon="envelope">
-  Sends from your real mailbox, such as your Google Workspace account. Replies land in your normal inbox. You add your own password, so Marple can prove the mailbox is genuinely yours.
-</Card>
-
-<Card title="Resend" icon="bolt">
-  Sends through Resend from a domain your company has verified there. No password needed — the company account is already authorised.
-</Card>
-
-You can have several of each and pick between them on any lead.
-
-## Adding your own mailbox
-
-<Warning>
-  On Google Workspace you need an **App Password**, not your normal password, and App Passwords only exist once 2-Step Verification is switched on. The steps are in [Outreach settings](/settings/outreach).
-</Warning>
+<Frame caption="Senders, before you connect anything.">
+  <img src="/images/screens/connect-gmail.webp" alt="The Senders page before anything is set up, with Connect Gmail" />
+</Frame>
 
 <Steps>
-  <Step title="Check the mail server is set up">
-    An admin has to fill in the mail server once, under Settings, Outreach. If they haven't, adding an address tells you so rather than blaming your password.
+  <Step title="Press Connect Gmail">
+    Sign in with Google and allow the access it asks for. Marple uses it to send your emails, and reads only which addresses you can send as.
   </Step>
-  <Step title="Click Add address">
-    Leave **Send through** on **My own mailbox (SMTP)**.
+  <Step title="Press Add address">
+    Leave **Send through** on **My Gmail** and choose an address. If one is missing, add it in Gmail first, under **Settings → Accounts → Send mail as**.
   </Step>
-  <Step title="Fill in your details">
-    Your email address, the display name recipients see, then your username (usually the same address) and your App Password.
-  </Step>
-  <Step title="Save">
-    Marple logs in to your mailbox before saving anything. If the login fails, nothing is stored and you are told why — an address that cannot send would only bounce.
+  <Step title="Set the name people see">
+    Use your own name.
   </Step>
 </Steps>
 
-## Adding a Resend address
+<Frame caption="Adding an address from your Gmail.">
+  <img src="/images/screens/add-address.webp" alt="The Add a sending address window" width="460" />
+</Frame>
 
-Resend authorises a whole **domain**, not individual addresses. Two things follow from that.
+If **Connect Gmail** doesn't work, an admin may still have to [set up Google](/settings/outreach#google).
 
-**The domain must be one your company can send from.** Often this is a dedicated sending domain such as `send.yourcompany.com` rather than your everyday one. That is deliberate: it keeps cold outreach away from the reputation of the domain your client mail uses.
+## Write your signature
 
-**You can only claim your own name on it.** If you sign in as `liam@yourcompany.com`, you can add `liam@send.yourcompany.com` but not `ceo@send.yourcompany.com`. Without that rule anyone could send mail that looked exactly like a colleague's.
-
-Shared mailboxes like `info@` or `sales@` are the exception. An admin can open specific ones to everybody in Settings, Outreach, under **Shared mailboxes**.
-
-## Your signature
-
-Each address has its own signature, added to the bottom of every email you send from it. Plain text — write it as you would type it in your own mail client.
+It goes under every email from that address. The AI never changes it.
 
 ```text
-Liam Jamieson
+Your name
 AssistWorld
-+44 20 7946 0912
-27 Example Street, London WC1N 3AX
+Your phone number
+Your postal address
 
 If you'd rather not hear from me, just reply and I'll leave you alone.
 ```
 
-<Tip>
-  Include your postal address and a line offering to stop. A commercial email needs both, however few you send — and phrased like a person wrote them they read far better than a marketing-style unsubscribe footer.
-</Tip>
+<Frame caption="A finished address, with its signature.">
+  <img src="/images/screens/senders.webp" alt="A sending address with its signature filled in" />
+</Frame>
 
-The signature is added when the email is built, so it is never rewritten by the AI and looks identical every time.
+<Warning>
+  The law asks for a postal address and a way to say stop. Include both.
+</Warning>
 
-## Choosing which address sends
+## Send yourself a test
 
-Mark one as **default** with **Make default** and it is used automatically. On any approved lead, the **Send as** dropdown next to the Send button lets you pick a different one for that email.
+Press **Send test**, enter an inbox outside your company and choose a draft, or leave it on a random one. You get the email exactly as a prospect would. The lead doesn't change.
 
-If you have no addresses at all, the dropdown is replaced by a line saying the shared mailbox will be used. Nothing breaks — you just aren't sending as yourself yet.
+<Frame caption="The test email window.">
+  <img src="/images/screens/send-test.webp" alt="The Send a test email window" width="460" />
+</Frame>
 
-## Where replies go
+Check the inbox, then Spam and Promotions. Reply to it as well, to see where replies land. Each address can send 10 tests a day.
 
-Marple sets the reply address to your account email, so a reply reaches you even when the visible From is a sending domain that nobody reads. For cold outreach the reply is the entire point, so this matters more than it sounds.
+## Replies
 
-## Removing an address
+Replies come back to your Gmail address. To send them somewhere else, fill in **Replies go to**.
 
-The bin icon removes it and deletes the stored password. Emails already sent from it keep their history. If you remove your default, Marple falls back to the shared mailbox until you set another.
+## Several addresses
 
-<Card title="Next: LinkedIn settings" icon="arrow-right" href="/settings/linkedin">
-  Optional, and the most fiddly part of setup.
-</Card>
+**Make default** sets the one used first. You can change it for one email with **Send as**, beside **Send**.
+
+## Without Gmail
+
+Choose **Mailbox password (SMTP)** when you add an address. An admin sets the [mail server](/settings/outreach#mail-server) first. For a Google mailbox this needs an [App Password](https://myaccount.google.com/apppasswords), not your normal one. Marple checks that it can sign in before it saves anything.
+
+<Note>
+  Addresses that used Resend stay listed for their history, but no longer send. Resend doesn't allow cold outreach.
+</Note>

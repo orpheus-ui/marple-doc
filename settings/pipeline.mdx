@@ -1,101 +1,68 @@
 ---
 title: "Pipeline settings"
-description: "Run frequency, scoring thresholds, search keywords, and company boards."
+description: "How often Marple looks, where it looks and what it keeps."
 icon: "timer"
 ---
 
-This tab controls what Marple looks for and how strictly it filters. These are the settings that most change what lands in your queue.
+## Runs
 
-## Schedule and scoring
+<Frame caption="Example values. Yours will differ.">
+  <img src="/images/screens/settings-pipeline.webp" alt="The Runs section of Pipeline settings" />
+</Frame>
 
-<AccordionGroup>
-  <Accordion title="Scrape interval" icon="clock">
-    Hours between automatic runs. Six is the default and works well. Running much more often mostly produces duplicates, since job postings do not appear that quickly.
-  </Accordion>
+| Setting | What it does |
+| --- | --- |
+| **Run every** | Hours between automatic runs. |
+| **Minimum score** | Anything lower goes straight to Rejected. |
+| **New postings per run** | Your main cost control. The rest wait for the next run. `0` means no limit. |
+| **Ignore postings older than** | In days. `0` means no limit. |
+| **Mark as urgent after** | How many days open before a job is Urgent. Keep it below the age limit, or nothing will ever be urgent. |
 
-  <Accordion title="Minimum fit score" icon="filter">
-    A slider from 1 to 10. Target leads scoring below this are auto-rejected and never reach your queue.
+## Job boards
 
-    Five is a sensible default. Raise it if you are drowning in mediocre leads, lower it if the queue is too thin. Change it by one point at a time and look at the results before changing again.
-  </Accordion>
+Switch each source on or off. Beside it you see what the last run got from it.
 
-  <Accordion title="Urgent threshold" icon="triangle-exclamation">
-    How many days a role stays open before earning the orange URGENT badge. Twenty-one is the default and matches the point at which most companies have concluded their usual hiring approach is not working.
-  </Accordion>
+- **Job search sites** (Adzuna, Himalayas, Workable, LinkedIn) are searched for your terms. Most new companies come from here.
+- **Remote job boards** (Remotive, RemoteOK, WeWorkRemotely, Jobicy) give their newest postings, so runs often see the same ones.
+- **Company career pages** are read only for the companies on your watchlist.
 
-  <Accordion title="Max posting age" icon="calendar">
-    Postings older than this are skipped at collection time. Set to 0 for no limit. Postings with no date always pass through.
+At least one has to stay on.
 
-    Note this interacts awkwardly with the urgent threshold: setting max age below the urgent threshold means you will never see an urgent lead, because those postings get dropped before they can qualify.
-  </Accordion>
-</AccordionGroup>
+## What to search for
 
-## Search terms
-
-### Job title keywords
-
-A list of tags. A posting is kept when its title contains one of them. This is the main control over what counts as a VA or EA role.
-
-Add terms you want, remove ones producing noise. Sensible entries include variations like "virtual assistant", "executive assistant", "administrative assistant", and "personal assistant".
+| List | What it does |
+| --- | --- |
+| **Search terms** | What Marple types into Adzuna, Himalayas, Workable and Jobicy. |
+| **Job titles to keep** | A posting is kept when its title contains one of these. |
+| **Title words to drop** | Leaves out titles with these whole words. Assistant roles always stay. |
+| **Companies to skip** | Staffing firms and competitors, left out before they cost anything. **Never show** adds to this list. |
 
 <Warning>
-  Be careful adding broad terms. Adding "assistant" alone will pull in dental assistants, lab assistants, and shop assistants, which is a lot of rubbish for the AI to reject. Prefer specific phrases.
+  Avoid single broad words. "Assistant" also finds dental and lab assistants.
 </Warning>
 
-### Job board categories
+## Cleaning up
 
-Different from the above. These terms are sent as queries to job board services before any title filtering happens. Think of them as the search box on a job site: broader category words such as "assistant", "customer support", or "bookkeeper".
+**Archive after** moves old roles from the queue to Rejected, as "Too old". You can restore them. Leads you have emailed stay.
 
-The flow is: these terms fetch a pool of postings, then job title keywords filter that pool.
+**Delete rejected contacts after** removes contact details and unsent emails from old rejections, for good. The posting and the reason stay, so it is never paid for twice.
+
+## Company watchlist
+
+Marple reads these companies' career pages on every run. Paste a link to a careers page to add one, or several links, one per line. It can read Greenhouse, Lever, Ashby, Workable, Recruitee and SmartRecruiters. Check the company name, because emails use it.
+
+With **Add companies automatically** on, each run also adds career pages it finds for new companies.
+
+## Adzuna and search country
+
+Adzuna needs a free key from [developer.adzuna.com](https://developer.adzuna.com). Enter the application ID and key together, with a colon: `app_id:app_key`.
+
+**Search country** is two letters, such as `us`, `gb` or `ca`. Himalayas and Workable use it too.
 
 ## LinkedIn search
 
-Applies only to the LinkedIn source, and only when a session is configured.
+Search terms and countries for LinkedIn only. It also needs a [login](/settings/linkedin).
 
-| Field | Purpose |
-| --- | --- |
-| **Search keywords** | Terms for the LinkedIn job search. |
-| **Locations** | Countries to search, each searched separately per run. "United States" is the usual entry. |
-| **Remote jobs only** | Restricts results to remote positions, which are naturally more compatible with offshore support. |
+## Executive search
 
-## Adzuna live search
-
-Adzuna is a live job-search index that returns genuinely new postings each run, where several free aggregators return a static feed of the same recent jobs. That makes it one of the better sources for finding companies nobody has contacted yet.
-
-<Steps>
-  <Step title="Register at developer.adzuna.com">
-    Go to [developer.adzuna.com](https://developer.adzuna.com) and sign up. It is free.
-  </Step>
-  <Step title="Find your credentials">
-    Adzuna gives you two values, an **Application ID** and an **Application Key**.
-  </Step>
-  <Step title="Combine them with a colon">
-    Marple expects one string in the form `app_id:app_key`. If your ID is `abc123` and your key is `xyz789`, enter `abc123:xyz789` exactly, with no spaces.
-  </Step>
-  <Step title="Set the country code">
-    `us` for the United States. Others include `gb`, `ca`, and `au`.
-  </Step>
-  <Step title="Save and test">
-    Leave the key empty at any time to skip this source entirely.
-  </Step>
-</Steps>
-
-## Company boards
-
-A watchlist of specific companies whose career pages get checked directly each run.
-
-This is not the main search. Job boards and LinkedIn already sweep broadly. The reason this list exists is that applicant tracking systems such as Greenhouse, Lever, and Ashby only expose one company at a time, so there is no way to search across all of them. Listing a company here polls its careers page directly, which catches roles earlier and finds ones the aggregators never pick up.
-
-Supported platforms: Greenhouse, Lever, Ashby, Workable, Recruitee, and SmartRecruiters.
-
-### Auto-discovery
-
-When the **Auto-discover boards** switch is on, Marple checks whether newly found companies have a supported careers board and adds verified ones to the list automatically, marked as auto.
-
-This is worth leaving on. It means the watchlist grows on its own as Marple encounters more companies, without anyone maintaining it by hand.
-
-**Discovery probes per run** controls how many newly found companies get checked each run, 12 by default. Raise it if a wide net (Adzuna especially) is turning up new companies faster than the default budget can probe. Each probe costs a few HTTP requests and sometimes one small AI call, so pushing this very high has a real, if small, cost.
-
-<Card title="Next: Enrichment settings" icon="arrow-right" href="/settings/enrichment">
-  Finding the decision-maker to email.
-</Card>
+When **Score executive roles separately** is on, on-site executive assistant jobs get their own scoring and their own email. It affects future runs only.
